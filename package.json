@@ -1,0 +1,20 @@
+{
+  "name": "agent-guard-kit",
+  "version": "0.1.0",
+  "description": "Command guard, redaction, chimes and a status line for Claude Code. No runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "yejinailab",
+  "engines": { "node": ">=20" },
+  "bin": { "agent-guard": "bin/agent-guard.mjs" },
+  "files": ["bin", "src", "config.example.json"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "clip": "node tools/capture.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "pretendard": "^1.3.9"
+  }
+}

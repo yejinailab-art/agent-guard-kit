@@ -1,0 +1,21 @@
+{
+  "lang": "ko",
+  "protectedBranches": ["main", "master", "production", "release/*"],
+  "secretFiles": ["*.tfvars"],
+  "secretFilesAllow": ["fixtures/fake.key"],
+  "builtin": { "git-clean": "deny", "power": "off" },
+  "rules": [
+    { "id": "no-prod-cluster", "program": "kubectl", "args": ["*prod*"], "action": "deny", "reason": "운영 클러스터는 사람이 직접 다룹니다" },
+    { "id": "ask-publish", "program": ["npm", "pnpm"], "args": ["publish"], "action": "ask", "reason": "패키지 배포 전 확인" },
+    { "id": "own-installer", "program": "bash", "regex": "scripts/bootstrap\\.sh", "action": "allow" }
+  ],
+  "onBadInput": "ask",
+  "chime": {
+    "volume": 0.5,
+    "bell": true,
+    "quietHours": { "from": "22:30", "to": "08:00" },
+    "events": { "done": true, "needs": true, "error": true }
+  },
+  "log": { "enabled": true },
+  "redact": { "allow": ["support@example.com"] }
+}
